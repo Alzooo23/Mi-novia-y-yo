@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Universo, Amor ✨🐾</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- GSAP 3 para animaciones fluidas y físicas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <!-- Google Fonts: Fredoka (Títulos redondeados), Plus Jakarta Sans (Lectura) y Caveat (Notas a mano) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nightDeep: '#0B1026',
+                        nightMid: '#1D1E4E',
+                        twilightPurple: '#3B1E54',
+                        cometBlue: '#72EFDD',
+                        cometPink: '#FF758F',
+                        musubiRed: '#E63946',
+                        katawareGold: '#FFB703',
+                        cream: '#FDF8F5',
+                        salmon: '#FFB5A7',
+                        terracotta: '#E5989B',
+                        charcoal: '#2B2426',
+                        charcoalLight: '#5C5052'
+                    },
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        hand: ['Caveat', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondos dinámicos inspirados en Your Name (Kimi no Na wa) */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-tap-highlight-color: transparent;
+            transition: background 0.6s ease;
+        }
+
+        /* Modo Noche Estrellada (Itomori / Tokio nocturno) */
+        body.theme-night {
+            background: radial-gradient(ellipse at top, #1B275A 0%, #0D122B 55%, #070A1A 100%);
+            color: #F8FAFC;
+        }
+
+        /* Modo Kataware-doki (La Hora Mágica / Crepúsculo dorado y rosa) */
+        body.theme-twilight {
+            background: linear-gradient(180deg, #1E1B4B 0%, #6D28D9 32%, #EC4899 68%, #FDBA74 100%);
+            color: #FFFBEB;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .font-hand {
+            font-family: 'Caveat', cursive;
+        }
+
+        /* Estrellas titilantes */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.25; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .star-twinkle {
+            animation: twinkle var(--dur, 3s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        /* Perspectiva 3D para tarjetas Polaroid */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.42s cubic-bezier(0.2, 0.75, 0.25, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Animación de vinilo girando */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .vinyl-spinning {
+            animation: spinSlow 6s linear infinite;
+        }
+
+        /* Animación de cola de gato/perro */
+        @keyframes tailWag {
+            0%, 100% { transform: rotate(-14deg); }
+            50% { transform: rotate(18deg); }
+        }
+        .pet-tail {
+            transform-origin: 20% 85%;
+            animation: tailWag 2s ease-in-out infinite;
+        }
+
+        /* Respiración suave de Chiquito dormido panza arriba */
+        @keyframes bellyBreathe {
+            0%, 100% { transform: scaleY(1) scaleX(1); }
+            50% { transform: scaleY(1.04) scaleX(0.97); }
+        }
+        .belly-breathe {
+            transform-origin: center center;
+            animation: bellyBreathe 3.2s ease-in-out infinite;
+        }
+
+        /* Tarjetas estilo cristal estelar */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            color: #2B2426;
+            box-shadow: 0 24px 60px -12px rgba(7, 10, 26, 0.55), 0 0 25px rgba(114, 239, 221, 0.18);
+        }
+
+        button, label[for], [role="button"] {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button:focus-visible, label[for]:focus-within, [role="button"]:focus-visible {
+            outline: 3px solid #72EFDD;
+            outline-offset: 3px;
+        }
+
+        .coupon-item {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .coupon-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(43, 36, 38, 0.08);
+        }
+
+        #stage {
+            min-height: 100vh;
+            min-height: 100svh;
+            padding-top: 5.5rem;
+            padding-bottom: 7rem;
+            align-items: safe center;
+        }
+
+        #screen-hub:not(.hidden) {
+            align-self: flex-start;
+        }
+
+        #tab-gallery .polaroid-caption {
+            overflow-wrap: anywhere;
+        }
+
+        #polaroid-status {
+            min-height: 1.25rem;
+        }
+
+        #tab-jar button[aria-label] {
+            transition: transform 0.18s ease;
+        }
+        #tab-jar button[aria-label]:hover {
+            transform: scale(1.04);
+        }
+
+        @media (max-width: 400px) {
+            #screen-hub nav {
+                width: calc(100vw - 24px);
+                justify-content: space-around;
+                gap: 2px;
+                padding: 8px;
+            }
+            #screen-hub nav .nav-pill {
+                flex-direction: column;
+                gap: 2px;
+                padding: 6px 10px;
+                min-width: 54px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Botones estilo anime / juego indie */
+        .btn-musubi {
+            background: linear-gradient(135deg, #FF758F 0%, #E63946 100%);
+            color: #FFFFFF;
+            box-shadow: 0 6px 0 #9B2226, 0 12px 24px rgba(230, 57, 70, 0.35);
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-musubi:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #9B2226, 0 16px 28px rgba(230, 57, 70, 0.45);
+        }
+        .btn-musubi:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #9B2226, 0 6px 12px rgba(230, 57, 70, 0.3);
+        }
+
+        .btn-keypad {
+            box-shadow: 0 4px 0 #E2D6D3;
+            transition: all 0.1s ease;
+        }
+        .btn-keypad:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #E2D6D3;
+        }
+
+        /* Hilo Rojo Musubi ondulante */
+        @keyframes threadPulse {
+            0%, 100% { stroke-dashoffset: 0; }
+            50% { stroke-dashoffset: 24; }
+        }
+        .musubi-line {
+            stroke-dasharray: 8 4;
+            animation: threadPulse 4s linear infinite;
+        }
+    </style>
+</head>
+<body class="theme-night min-h-screen flex flex-col items-center relative overflow-x-hidden">
+
+    <!-- =====================================================================
+         CIELO DE YOUR NAME: Estrellas + Cometa Tiamat cruzando el horizonte
+         ===================================================================== -->
+    <div id="sky-canvas" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <!-- Estrellas generadas dinámicamente por JS -->
+        <div id="stars-container" class="absolute inset-0"></div>
+
+        <!-- Cometa Tiamat (Estela doble azul/rosa característica de Your Name) -->
+        <div id="tiamat-comet" class="absolute -top-24 -left-48 w-96 h-32 opacity-0 pointer-events-none" style="transform: rotate(22deg);">
+            <svg viewBox="0 0 400 120" class="w-full h-full overflow-visible">
+                <defs>
+                    <linearGradient id="cometCore" x1="0%" y1="50%" x2="100%" y2="50%">
+                        <stop offset="0%" stop-color="#72EFDD" stop-opacity="0"/>
+                        <stop offset="65%" stop-color="#72EFDD" stop-opacity="0.75"/>
+                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+                    </linearGradient>
+                    <linearGradient id="cometSplit" x1="0%" y1="50%" x2="100%" y2="50%">
+                        <stop offset="0%" stop-color="#FF758F" stop-opacity="0"/>
+                        <stop offset="70%" stop-color="#FF758F" stop-opacity="0.8"/>
+                        <stop offset="100%" stop-color="#FFD166" stop-opacity="1"/>
+                    </linearGradient>
+                </defs>
+                <!-- Estela principal -->
+                <path d="M 10 55 Q 200 48 370 55 Q 200 62 10 55 Z" fill="url(#cometCore)"/>
+                <!-- Fragmento dividido del cometa -->
+                <path d="M 60 72 Q 210 68 355 76 Q 210 80 60 72 Z" fill="url(#cometSplit)"/>
+                <!-- Núcleo brillante -->
+                <circle cx="372" cy="55" r="6" fill="#FFFFFF"/>
+                <circle cx="372" cy="55" r="14" fill="#72EFDD" opacity="0.45"/>
+                <circle cx="356" cy="76" r="3.5" fill="#FFD166"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Capa global de partículas flotantes (estrellas, hilos rojos, huellitas) -->
+    <div id="particles-layer" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+    <!-- =====================================================================
+         CONTROLES SUPERIORES: Modo Kataware-doki + Reproductor Musical
+         ===================================================================== -->
+    <div id="top-controls" class="fixed top-4 inset-x-4 z-40 flex items-center justify-between pointer-events-none">
+        <!-- Botón Modo Noche Estrellada / Kataware-doki (Crepúsculo) -->
+        <button id="theme-toggle-btn" type="button" aria-label="Cambiar entre noche estrellada y crepúsculo" aria-pressed="false" onclick="toggleSkyTheme()" class="pointer-events-auto bg-white/15 hover:bg-white/25 backdrop-blur-md text-white text-xs font-semibold px-3.5 py-2 rounded-full border border-white/30 shadow-lg flex items-center gap-2 transition hover:scale-105">
+            <span id="theme-icon">🌌</span>
+            <span id="theme-label" class="hidden sm:inline">Noche Estrellada</span>
+        </button>
+
+        <!-- Widget Musical (Vinilo + Carga de MP3 Real) -->
+        <div id="music-widget" class="pointer-events-auto flex items-center gap-2 opacity-0 transition-opacity duration-500">
+            <label for="mp3-upload" title="Cargar nuestra canción en MP3" class="cursor-pointer bg-white/90 backdrop-blur-md hover:bg-white text-charcoal text-xs font-bold px-3 py-2 rounded-full border-2 border-cometPink/50 shadow-md flex items-center gap-1.5 transition hover:scale-105">
+                <span>🎵</span>
+                <span class="hidden sm:inline" id="song-label">Nuestra Canción (MP3)</span>
+                <input type="file" id="mp3-upload" accept="audio/*" class="sr-only">
+            </label>
+
+            <button id="toggle-music-btn" type="button" aria-label="Pausar o reanudar música" aria-pressed="false" onclick="toggleAudio()" class="bg-white/95 backdrop-blur-md p-1.5 rounded-full border-2 border-cometPink shadow-md flex items-center gap-2 pr-3 hover:scale-105 transition" title="Pausar / Reanudar música">
+                <div id="vinyl-disc" class="w-8 h-8 rounded-full bg-nightDeep flex items-center justify-center relative vinyl-spinning">
+                    <div class="w-3 h-3 rounded-full bg-musubiRed border border-white"></div>
+                    <div class="absolute inset-1 rounded-full border border-cometBlue/40"></div>
+                </div>
+                <span id="music-status-icon" class="text-sm font-bold text-musubiRed">🔊</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         CHIQUITO JR REPARTIDOR (Jala el Hilo Rojo Musubi trayendo cada sección)
+         ===================================================================== -->
+    <div id="chiquito-jr-runner" class="fixed z-40 pointer-events-none hidden" style="width: 150px; height: 120px;">
+        <svg viewBox="0 0 180 140" class="w-full h-full drop-shadow-xl overflow-visible">
+            <!-- Hilo Rojo Trenzado (Musubi) conectado a la tarjeta -->
+            <path d="M 135 82 Q 165 65 195 82" fill="none" stroke="#E63946" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 135 82 Q 165 95 195 82" fill="none" stroke="#FF758F" stroke-width="2" stroke-linecap="round"/>
+
+            <!-- Cola naranja y blanca -->
+            <path class="pet-tail" d="M 32 100 Q 4 78 14 48 Q 20 36 30 45 Q 24 70 44 88" fill="#F4A261" stroke="#2B2426" stroke-width="3.2" stroke-linecap="round"/>
+            <!-- Cuerpo naranja atigrado con pancita blanca -->
+            <ellipse cx="75" cy="94" rx="42" ry="29" fill="#F4A261" stroke="#2B2426" stroke-width="3.2"/>
+            <!-- Barriga blanca (como en la foto de Chiquito Jr) -->
+            <ellipse cx="80" cy="103" rx="28" ry="18" fill="#FFFFFF"/>
+            <!-- Rayitas naranjas en el lomo -->
+            <path d="M 52 67 Q 58 76 64 66" fill="none" stroke="#D96B27" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 70 65 Q 76 74 82 65" fill="none" stroke="#D96B27" stroke-width="3" stroke-linecap="round"/>
+            <!-- Patitas blancas -->
+            <ellipse cx="46" cy="119" rx="12" ry="8" fill="#FFFFFF" stroke="#2B2426" stroke-width="3"/>
+            <ellipse cx="106" cy="118" rx="12" ry="8" fill="#FFFFFF" stroke="#2B2426" stroke-width="3"/>
+
+            <!-- Cabeza de Chiquito Jr (Naranja arriba, hociquito blanco triangular) -->
+            <circle cx="114" cy="70" r="28" fill="#F4A261" stroke="#2B2426" stroke-width="3.2"/>
+            <!-- Mancha blanca en hocico y entre los ojos -->
+            <path d="M 114 58 L 96 86 C 105 95, 125 95, 134 86 Z" fill="#FFFFFF"/>
+            <!-- Orejas -->
+            <polygon points="92,52 90,26 110,43" fill="#F4A261" stroke="#2B2426" stroke-width="3.2" stroke-linejoin="round"/>
+            <polygon points="95,48 94,33 106,43" fill="#FFB5A7"/>
+            <polygon points="118,43 136,26 136,52" fill="#F4A261" stroke="#2B2426" stroke-width="3.2" stroke-linejoin="round"/>
+            <polygon points="121,43 132,33 132,48" fill="#FFB5A7"/>
+            <!-- Ojos redondos expresivos -->
+            <circle cx="104" cy="67" r="4.5" fill="#2B2426"/>
+            <circle cx="105.5" cy="65.5" r="1.6" fill="#FFFFFF"/>
+            <circle cx="126" cy="67" r="4.5" fill="#2B2426"/>
+            <circle cx="127.5" cy="65.5" r="1.6" fill="#FFFFFF"/>
+            <!-- Naricita rosa y boca sosteniendo el hilo rojo -->
+            <polygon points="113,73 117,73 115,76" fill="#FF758F"/>
+            <path d="M 110 79 Q 113 83 115 79 Q 118 83 121 79" fill="none" stroke="#2B2426" stroke-width="2.3" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <!-- =====================================================================
+         PATA PELUDA DE CHIQUITO JR (Empujando Polaroid en la Galería)
+         ===================================================================== -->
+    <div id="giant-cat-paw" class="fixed bottom-[-260px] left-1/2 -translate-x-1/2 z-50 pointer-events-none w-44 h-64">
+        <svg viewBox="0 0 180 260" class="w-full h-full drop-shadow-2xl">
+            <!-- Patita blanca con manchitas naranjas -->
+            <path d="M 45 260 L 50 90 C 50 45, 130 45, 130 90 L 135 260 Z" fill="#FFFFFF" stroke="#2B2426" stroke-width="4"/>
+            <path d="M 50 155 Q 78 165 92 150" fill="none" stroke="#F4A261" stroke-width="12" stroke-linecap="round"/>
+            <path d="M 130 190 Q 102 200 88 185" fill="none" stroke="#F4A261" stroke-width="12" stroke-linecap="round"/>
+            <!-- Almohadillas rosadas -->
+            <path d="M 70 105 C 70 90, 110 90, 110 105 C 115 118, 98 125, 90 122 C 82 125, 65 118, 70 105 Z" fill="#FFB5A7"/>
+            <ellipse cx="64" cy="78" rx="9" ry="12" transform="rotate(-18 64 78)" fill="#FFB5A7"/>
+            <ellipse cx="82" cy="67" rx="9" ry="12" transform="rotate(-6 82 67)" fill="#FFB5A7"/>
+            <ellipse cx="101" cy="67" rx="9" ry="12" transform="rotate(6 101 67)" fill="#FFB5A7"/>
+            <ellipse cx="118" cy="79" rx="9" ry="12" transform="rotate(18 118 79)" fill="#FFB5A7"/>
+        </svg>
+    </div>
+
+    <!-- =====================================================================
+         CONTENEDOR PRINCIPAL DE ESCENARIO
+         ===================================================================== -->
+    <main id="stage" class="w-full max-w-2xl px-4 py-6 relative z-10 flex items-center justify-center min-h-screen">
+
+        <!-- =================================================================
+             PANTALLA 0: CHIQUITO DURMIENDO PANZA ARRIBA (Desbloquea Audio)
+             ================================================================= -->
+        <section id="screen-welcome" class="w-full max-w-md glass-card rounded-[2.2rem] p-7 sm:p-8 border-2 border-cometBlue/40 text-center relative">
+            <div class="inline-flex items-center gap-1.5 bg-nightDeep text-cometBlue text-xs font-bold px-4 py-1.5 rounded-full mb-3 tracking-wide shadow-sm">
+                <span>☄️</span>
+                <span>KATAWARE-DOKI • PARA TI, AMOR</span>
+            </div>
+
+            <!-- Ilustración SVG de CHIQUITO durmiendo panza arriba como en la foto -->
+            <div class="relative w-60 h-44 mx-auto my-1 flex items-center justify-center">
+                <span id="zzz-1" class="absolute top-3 right-8 font-display font-bold text-musubiRed text-xl">Z</span>
+                <span id="zzz-2" class="absolute top-0 right-4 font-display font-bold text-cometPink text-base">z</span>
+                <span id="zzz-3" class="absolute -top-2 right-1 font-display font-bold text-nightMid text-xs">z</span>
+
+                <svg id="chiquito-sleeping-svg" viewBox="0 0 260 180" class="w-full h-full belly-breathe overflow-visible">
+                    <!-- Cojín estelar -->
+                    <ellipse cx="130" cy="146" rx="105" ry="22" fill="#1D1E4E" stroke="#2B2426" stroke-width="3"/>
+                    <ellipse cx="130" cy="142" rx="90" ry="14" fill="#3B1E54"/>
+
+                    <!-- Cola naranja dorada enroscada a la derecha (como en su foto) -->
+                    <path d="M 192 125 C 222 128, 224 148, 188 146 C 172 145, 168 136, 182 134" fill="#E68A3E" stroke="#2B2426" stroke-width="3.2" stroke-linecap="round"/>
+
+                    <!-- Cuerpo blanco alargado panza arriba -->
+                    <path d="M 65 112 C 62 86, 198 86, 198 118 C 198 142, 70 142, 65 112 Z" fill="#FFFFFF" stroke="#2B2426" stroke-width="3.2"/>
+                    <!-- Detalle suave de pancita esponjosa -->
+                    <ellipse cx="136" cy="116" rx="42" ry="14" fill="#FDF8F5"/>
+
+                    <!-- Patitas delanteras estiradas hacia arriba (pose clásica de Chiquito) -->
+                    <path d="M 86 92 L 82 54 C 82 46, 96 46, 96 54 L 98 92" fill="#FFFFFF" stroke="#2B2426" stroke-width="3.2" stroke-linecap="round"/>
+                    <circle cx="89" cy="54" r="3" fill="#FFB5A7"/>
+                    <path d="M 104 90 L 106 50 C 106 42, 120 42, 120 50 L 118 90" fill="#FFFFFF" stroke="#2B2426" stroke-width="3.2" stroke-linecap="round"/>
+                    <circle cx="113" cy="50" r="3" fill="#FFB5A7"/>
+
+                    <!-- Patitas traseras recogidas -->
+                    <ellipse cx="176" cy="128" rx="13" ry="8" fill="#FFFFFF" stroke="#2B2426" stroke-width="3"/>
+                    <ellipse cx="192" cy="122" rx="12" ry="8" fill="#FFFFFF" stroke="#2B2426" stroke-width="3"/>
+
+                    <!-- Cabeza blanca con mancha naranja dorada en la parte superior y orejas -->
+                    <circle cx="64" cy="112" r="29" fill="#FFFFFF" stroke="#2B2426" stroke-width="3.2"/>
+                    <!-- Capucha naranja dorada en su cabecita -->
+                    <path d="M 38 102 C 42 82, 82 82, 88 102 C 74 96, 52 96, 38 102 Z" fill="#E68A3E"/>
+
+                    <!-- Orejas naranjas -->
+                    <polygon points="40,94 34,68 56,84" fill="#E68A3E" stroke="#2B2426" stroke-width="3.2" stroke-linejoin="round"/>
+                    <polygon points="43,91 39,75 52,85" fill="#FFB5A7"/>
+                    <polygon points="72,84 92,68 88,94" fill="#E68A3E" stroke="#2B2426" stroke-width="3.2" stroke-linejoin="round"/>
+                    <polygon points="75,85 87,75 85,91" fill="#FFB5A7"/>
+
+                    <!-- Ojos cerrados durmiendo -->
+                    <g id="chiquito-sleeping-eyes">
+                        <path d="M 48 110 Q 54 116 60 110" fill="none" stroke="#2B2426" stroke-width="2.8" stroke-linecap="round"/>
+                        <path d="M 68 110 Q 74 116 80 110" fill="none" stroke="#2B2426" stroke-width="2.8" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Ojos despiertos -->
+                    <g id="chiquito-awake-eyes" class="hidden">
+                        <circle cx="54" cy="108" r="4.5" fill="#2B2426"/>
+                        <circle cx="55.5" cy="106.5" r="1.6" fill="#FFFFFF"/>
+                        <circle cx="74" cy="108" r="4.5" fill="#2B2426"/>
+                        <circle cx="75.5" cy="106.5" r="1.6" fill="#FFFFFF"/>
+                    </g>
+
+                    <!-- Mejillas y naricita -->
+                    <ellipse cx="46" cy="117" rx="5" ry="3" fill="#FFB5A7" opacity="0.85"/>
+                    <ellipse cx="82" cy="117" rx="5" ry="3" fill="#FFB5A7" opacity="0.85"/>
+                    <polygon points="62,114 66,114 64,117" fill="#FF758F"/>
+                    <path d="M 59 120 Q 61.5 123 64 120 Q 66.5 123 69 120" fill="none" stroke="#2B2426" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl font-bold text-charcoal mb-2">
+                Hola, Amor ✨
+            </h1>
+            <p class="text-charcoalLight text-sm sm:text-base mb-6 leading-relaxed">
+                <strong>Chiquito</strong> está durmiendo panza arriba esperando por ti. Sube el volumen y tócalo para despertar nuestro universo.
+            </p>
+
+            <button id="wake-up-btn" onclick="wakeUpChiquito()" class="btn-musubi w-full font-display font-bold text-lg py-4 px-6 rounded-2xl flex items-center justify-center gap-3 cursor-pointer">
+                <span>Despertar a Chiquito</span>
+                <span class="text-2xl">🐾</span>
+            </button>
+        </section>
+
+        <!-- =================================================================
+             PANTALLA 1: KENAI EL GUARDIÁN (Puerta del PIN 2804)
+             ================================================================= -->
+        <section id="screen-pin" class="hidden w-full max-w-md glass-card rounded-[2.2rem] p-7 border-2 border-cometBlue/40 text-center relative">
+            <!-- Botón discreto para ajustar PIN si se necesita -->
+            <button onclick="togglePinEditor()" title="Ajustar PIN" class="absolute top-5 left-5 text-xs bg-slate-100 hover:bg-slate-200 text-charcoalLight font-semibold px-2.5 py-1 rounded-full transition">
+                ⚙️ Clave
+            </button>
+
+            <!-- Editor rápido de PIN -->
+            <div id="pin-editor-box" class="hidden mb-4 p-3 bg-cream rounded-2xl border border-cometPink/40 text-xs">
+                <p class="font-semibold mb-1.5 text-charcoal">Cambiar clave temporal (4 dígitos):</p>
+                <div class="flex gap-2 justify-center">
+                    <input type="text" id="new-pin-input" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" aria-label="Nueva clave de cuatro dígitos" placeholder="Ej: 2804" class="w-24 text-center font-bold tracking-widest px-2 py-1 rounded-lg border border-musubiRed focus:outline-none">
+                    <button onclick="saveNewPin()" class="bg-musubiRed text-white font-bold px-3 py-1 rounded-lg">Guardar</button>
+                </div>
+            </div>
+
+            <!-- Avatar SVG de KENAI (Atigrado gris/marrón con rayas marcadas) -->
+            <div id="kenai-guardian-container" class="w-32 h-28 mx-auto mt-1 mb-1 relative">
+                <svg viewBox="0 0 140 120" class="w-full h-full overflow-visible">
+                    <!-- Cola atigrada -->
+                    <path class="pet-tail" d="M 94 102 Q 124 92 118 68" fill="none" stroke="#5C5346" stroke-width="8" stroke-linecap="round"/>
+                    <!-- Cuerpo atigrado gris/marrón -->
+                    <path d="M 40 112 C 38 70, 102 70, 100 112 Z" fill="#6B6054" stroke="#2B2426" stroke-width="3"/>
+                    <!-- Rayas tabby en el cuerpo de Kenai -->
+                    <path d="M 46 88 Q 58 92 64 87" fill="none" stroke="#2B2426" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M 94 88 Q 82 92 76 87" fill="none" stroke="#2B2426" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M 44 100 Q 56 104 62 99" fill="none" stroke="#2B2426" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M 96 100 Q 84 104 78 99" fill="none" stroke="#2B2426" stroke-width="3" stroke-linecap="round"/>
+
+                    <!-- Cabeza atigrada de Kenai -->
+                    <circle cx="70" cy="54" r="29" fill="#7A6E61" stroke="#2B2426" stroke-width="3"/>
+                    <!-- Marca "M" clásica de gato atigrado en la frente -->
+                    <path d="M 58 37 L 63 43 L 70 36 L 77 43 L 82 37" fill="none" stroke="#2B2426" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Rayitas laterales en las mejillas de Kenai -->
+                    <line x1="43" y1="53" x2="52" y2="55" stroke="#2B2426" stroke-width="2.4" stroke-linecap="round"/>
+                    <line x1="44" y1="60" x2="53" y2="60" stroke="#2B2426" stroke-width="2.4" stroke-linecap="round"/>
+                    <line x1="97" y1="53" x2="88" y2="55" stroke="#2B2426" stroke-width="2.4" stroke-linecap="round"/>
+                    <line x1="96" y1="60" x2="87" y2="60" stroke="#2B2426" stroke-width="2.4" stroke-linecap="round"/>
+
+                    <!-- Orejas -->
+                    <polygon points="45,40 43,13 64,29" fill="#7A6E61" stroke="#2B2426" stroke-width="3" stroke-linejoin="round"/>
+                    <polygon points="48,36 47,20 60,30" fill="#FFB5A7"/>
+                    <polygon points="76,29 97,13 95,40" fill="#7A6E61" stroke="#2B2426" stroke-width="3" stroke-linejoin="round"/>
+                    <polygon points="80,30 93,20 92,36" fill="#FFB5A7"/>
+
+                    <!-- Ojos verdosos/ámbar serios y protectores de Kenai -->
+                    <ellipse cx="58" cy="53" rx="5.5" ry="4.5" fill="#B5C99A"/>
+                    <circle cx="58" cy="53" r="2.8" fill="#2B2426"/>
+                    <circle cx="59.2" cy="51.8" r="1.1" fill="#FFFFFF"/>
+
+                    <ellipse cx="82" cy="53" rx="5.5" ry="4.5" fill="#B5C99A"/>
+                    <circle cx="82" cy="53" r="2.8" fill="#2B2426"/>
+                    <circle cx="83.2" cy="51.8" r="1.1" fill="#FFFFFF"/>
+
+                    <!-- Hocico crema/marrón -->
+                    <ellipse cx="70" cy="64" rx="10" ry="7" fill="#D5C7BC"/>
+                    <polygon points="68,60 72,60 70,63" fill="#B56576"/>
+                    <path d="M 65 66 Q 67.5 69 70 66 Q 72.5 69 75 66" fill="none" stroke="#2B2426" stroke-width="2" stroke-linecap="round"/>
+
+                    <!-- Patitas rayadas que suben a taparse los ojos si se equivoca -->
+                    <g id="kenai-paws-cover" class="opacity-0 transition-opacity duration-200">
+                        <ellipse cx="56" cy="54" rx="11" ry="9" fill="#7A6E61" stroke="#2B2426" stroke-width="2.5"/>
+                        <ellipse cx="84" cy="54" rx="11" ry="9" fill="#7A6E61" stroke="#2B2426" stroke-width="2.5"/>
+                    </g>
+                </svg>
+            </div>
+
+            <h2 class="text-2xl font-bold text-charcoal">Kenai custodia nuestra puerta</h2>
+            <p id="pin-message" role="status" aria-live="polite" class="text-xs sm:text-sm text-charcoalLight mt-1 mb-4">
+                Pista: El día que empezó nuestra historia ✨
+            </p>
+
+            <!-- Indicadores de los 4 dígitos -->
+            <div id="pin-dots" role="status" aria-label="Clave: 0 de 4 dígitos ingresados" class="flex justify-center gap-3.5 mb-5">
+                <div class="pin-dot w-11 h-11 rounded-2xl bg-cream border-2 border-cometPink/60 flex items-center justify-center font-display font-bold text-xl text-charcoal"></div>
+                <div class="pin-dot w-11 h-11 rounded-2xl bg-cream border-2 border-cometPink/60 flex items-center justify-center font-display font-bold text-xl text-charcoal"></div>
+                <div class="pin-dot w-11 h-11 rounded-2xl bg-cream border-2 border-cometPink/60 flex items-center justify-center font-display font-bold text-xl text-charcoal"></div>
+                <div class="pin-dot w-11 h-11 rounded-2xl bg-cream border-2 border-cometPink/60 flex items-center justify-center font-display font-bold text-xl text-charcoal"></div>
+            </div>
+
+            <!-- Teclado numérico -->
+            <div class="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto">
+                <button onclick="pressPinDigit('1')" class="btn-keypad bg-cream hover:bg-rose-50 text-charcoal font-display font-bold text-xl py-3 rounded-2xl">1</button>
+                <button onclick="pressPinDigit('2')" class="btn-keypad bg-cream hover:bg-rose-50 text-charcoal font-display font-bold text-xl py-3 rounded-2xl">2</button>
+                <button onclick="pressPinDigit('3')" class="btn-keypad bg-cream hover:bg-rose-50 text-charcoal font-display font-bold text-xl py-3 rounded-2xl">3</button>
+                <button onclick="pressPinDigit('4')" class="btn-keypad bg-cream hover:bg-rose-50 text-charcoal font-display font-bold text-xl py-3 rounded-2xl">4</button>
+                <button onclick="pressPinDigit('5')" class="btn-keypad bg-cream hover:bg-rose-50 text-charcoal font-display font-bold text-xl py-3 rounded-2xl">5</button>
+                <button onclick="pressPinDigit('6')" class="btn-keypad bg-cream hover:bg-rose-50 text-charcoal font-display font-bold text-xl py-3 rounded-2xl">6</button>
+                <button onclick="pressPinDigit('7')" class="btn-keypad bg-cream hover:bg-rose-50 text-charcoal font-display font-bold text-xl py-3 rounded-2xl">7</button>
+                <button onclick="pressPinDigit('8')" class="btn-keypad bg-cream hover:bg-rose-50 text-charcoal font-display font-bold text-xl py-3 rounded-2xl">8</button>
+                <button onclick="pressPinDigit('9')" class="btn-keypad bg-cream hover:bg-rose-50 text-charcoal font-display font-bold text-xl py-3 rounded-2xl">9</button>
+                <button onclick="clearPin()" class="btn-keypad bg-slate-100 text-charcoalLight font-bold text-sm py-3 rounded-2xl">Borrar</button>
+                <button onclick="pressPinDigit('0')" class="btn-keypad bg-cream hover:bg-rose-50 text-charcoal font-display font-bold text-xl py-3 rounded-2xl">0</button>
+                <button onclick="checkPin()" class="btn-keypad bg-musubiRed text-white font-bold text-lg py-3 rounded-2xl">🐾</button>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             PANTALLA 2: HUB PRINCIPAL (4 Secciones + Hilo Rojo Musubi)
+             ================================================================= -->
+        <section id="screen-hub" class="hidden w-full max-w-xl flex flex-col items-center pb-24">
+
+            <!-- Hilo Rojo Trenzado (Musubi) decorativo superior -->
+            <svg viewBox="0 0 400 28" class="w-full max-w-md h-7 -mb-2 opacity-90 pointer-events-none">
+                <path class="musubi-line" d="M 10 14 Q 100 2 200 14 T 390 14" fill="none" stroke="#E63946" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 10 14 Q 100 26 200 14 T 390 14" fill="none" stroke="#FF758F" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+            </svg>
+
+            <!-- Contenedor de la Tarjeta Activa -->
+            <div id="active-card-wrapper" class="w-full relative mt-8">
+
+                <!-- CHIQUITO JR sentado en la esquina superior derecha moviendo la cola -->
+                <div id="perched-chiquito-jr" class="w-24 h-20 absolute -top-14 right-5 z-20 cursor-pointer" onclick="petPerchedCat()" title="¡Acaricia a Chiquito Jr!">
+                    <svg viewBox="0 0 120 100" class="w-full h-full overflow-visible">
+                        <!-- Cola naranja y blanca -->
+                        <path class="pet-tail" d="M 88 78 Q 112 85 105 112 Q 100 122 94 114" fill="none" stroke="#F4A261" stroke-width="9" stroke-linecap="round"/>
+                        <!-- Cuerpo naranja con pechito blanco -->
+                        <path d="M 35 88 C 33 52, 87 52, 85 88 Z" fill="#F4A261" stroke="#2B2426" stroke-width="3"/>
+                        <path d="M 50 88 C 50 65, 70 65, 70 88 Z" fill="#FFFFFF"/>
+                        <!-- Cabeza naranja con hocico blanco -->
+                        <circle cx="60" cy="44" r="24" fill="#F4A261" stroke="#2B2426" stroke-width="3"/>
+                        <path d="M 60 36 L 46 58 C 53 65, 67 65, 74 58 Z" fill="#FFFFFF"/>
+                        <!-- Orejas -->
+                        <polygon points="39,30 37,8 55,22" fill="#F4A261" stroke="#2B2426" stroke-width="3" stroke-linejoin="round"/>
+                        <polygon points="42,27 41,14 52,23" fill="#FFB5A7"/>
+                        <polygon points="65,22 83,8 81,30" fill="#F4A261" stroke="#2B2426" stroke-width="3" stroke-linejoin="round"/>
+                        <polygon points="68,23 79,14 78,27" fill="#FFB5A7"/>
+                        <!-- Ojitos felices (^ ^) -->
+                        <path d="M 47 43 Q 51 38 55 43" fill="none" stroke="#2B2426" stroke-width="2.8" stroke-linecap="round"/>
+                        <path d="M 65 43 Q 69 38 73 43" fill="none" stroke="#2B2426" stroke-width="2.8" stroke-linecap="round"/>
+                        <!-- Mejillas y nariz -->
+                        <ellipse cx="44" cy="49" rx="4" ry="2.5" fill="#FFB5A7"/>
+                        <ellipse cx="76" cy="49" rx="4" ry="2.5" fill="#FFB5A7"/>
+                        <polygon points="58,47 62,47 60,50" fill="#FF758F"/>
+                        <path d="M 55 52 Q 57.5 55 60 52 Q 62.5 55 65 52" fill="none" stroke="#2B2426" stroke-width="2.2" stroke-linecap="round"/>
+                        <!-- Patitas blancas apoyadas en el borde -->
+                        <ellipse cx="48" cy="88" rx="9" ry="6" fill="#FFFFFF" stroke="#2B2426" stroke-width="3"/>
+                        <ellipse cx="72" cy="88" rx="9" ry="6" fill="#FFFFFF" stroke="#2B2426" stroke-width="3"/>
+                    </svg>
+                </div>
+
+                <!-- =========================================================
+                     SUB-VISTA A: INICIO, CONTADOR (28 MAYO 2026) Y NUESTRA MANADA
+                     ========================================================= -->
+                <div id="tab-home" class="hub-card glass-card rounded-[2.2rem] p-6 sm:p-8 border-2 border-cometBlue/30">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="bg-nightDeep text-cometBlue text-xs font-bold px-3 py-1 rounded-full">☄️ Musubi • Nuestro Hilo Rojo</span>
+                    </div>
+
+                    <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mb-1">
+                        Desde el 28 de abril de 2026
+                    </h2>
+                    <p class="text-charcoalLight text-sm mb-5">
+                        Desde aquel día, cada momento a tu lado me recuerda la suerte que tengo de ser tu novio. Quiero seguir construyendo nuestra historia contigo, mi amor.
+                    </p>
+
+                    <!-- Contador en tiempo real desde el 28 de abril de 2026 -->
+                    <div class="bg-gradient-to-br from-nightDeep to-nightMid text-white rounded-3xl p-5 border border-cometBlue/30 mb-5 shadow-inner">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-cometBlue">✨ Tiempo juntos, Amor</span>
+                            <span class="text-[11px] text-rose-200 font-semibold">28 • 04 • 2026</span>
+                        </div>
+
+                        <div class="grid grid-cols-4 gap-2 text-center" aria-label="Tiempo transcurrido desde el inicio de la relación">
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-2.5 border border-white/15">
+                                <div id="count-days" class="font-display font-bold text-2xl sm:text-3xl text-white">0</div>
+                                <div class="text-[11px] font-semibold text-cometBlue">Días</div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-2.5 border border-white/15">
+                                <div id="count-hours" class="font-display font-bold text-2xl sm:text-3xl text-cometPink">00</div>
+                                <div class="text-[11px] font-semibold text-rose-200">Horas</div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-2.5 border border-white/15">
+                                <div id="count-mins" class="font-display font-bold text-2xl sm:text-3xl text-white">00</div>
+                                <div class="text-[11px] font-semibold text-cometBlue">Min</div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-2.5 border border-white/15">
+                                <div id="count-secs" class="font-display font-bold text-2xl sm:text-3xl text-katawareGold">00</div>
+                                <div class="text-[11px] font-semibold text-amber-200">Seg</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nuestros 4 Guardianes Interactivos (Tócalos para sonido y salto) -->
+                    <div class="mb-5">
+                        <p class="text-xs font-bold uppercase tracking-wider text-charcoalLight mb-2.5">Nuestra familia peluda (tócalos 🐾)</p>
+                        <div class="grid grid-cols-4 gap-2">
+                            <!-- Kenai -->
+                            <button onclick="interactPet('Kenai', 'meow', this)" class="bg-cream hover:bg-stone-100 border border-stone-200 rounded-2xl p-2 text-center transition active:scale-95">
+                                <div class="w-11 h-11 mx-auto">
+                                    <svg viewBox="0 0 80 80" class="w-full h-full">
+                                        <circle cx="40" cy="44" r="24" fill="#7A6E61" stroke="#2B2426" stroke-width="2.5"/>
+                                        <polygon points="20,30 18,10 35,23" fill="#7A6E61" stroke="#2B2426" stroke-width="2.5"/>
+                                        <polygon points="45,23 62,10 60,30" fill="#7A6E61" stroke="#2B2426" stroke-width="2.5"/>
+                                        <path d="M 32 30 L 36 35 L 40 29 L 44 35 L 48 30" fill="none" stroke="#2B2426" stroke-width="2"/>
+                                        <circle cx="32" cy="44" r="3.2" fill="#2B2426"/>
+                                        <circle cx="48" cy="44" r="3.2" fill="#2B2426"/>
+                                        <ellipse cx="40" cy="52" rx="7" ry="5" fill="#D5C7BC"/>
+                                        <polygon points="38,49 42,49 40,51.5" fill="#B56576"/>
+                                    </svg>
+                                </div>
+                                <span class="block font-display font-bold text-xs text-charcoal mt-1">Kenai</span>
+                            </button>
+
+                            <!-- Chiquito Jr -->
+                            <button onclick="interactPet('Chiquito Jr', 'meow', this)" class="bg-cream hover:bg-orange-50 border border-orange-200 rounded-2xl p-2 text-center transition active:scale-95">
+                                <div class="w-11 h-11 mx-auto">
+                                    <svg viewBox="0 0 80 80" class="w-full h-full">
+                                        <circle cx="40" cy="44" r="24" fill="#F4A261" stroke="#2B2426" stroke-width="2.5"/>
+                                        <path d="M 40 36 L 26 58 C 33 65, 47 65, 54 58 Z" fill="#FFFFFF"/>
+                                        <polygon points="20,30 18,10 35,23" fill="#F4A261" stroke="#2B2426" stroke-width="2.5"/>
+                                        <polygon points="45,23 62,10 60,30" fill="#F4A261" stroke="#2B2426" stroke-width="2.5"/>
+                                        <circle cx="32" cy="44" r="3.2" fill="#2B2426"/>
+                                        <circle cx="48" cy="44" r="3.2" fill="#2B2426"/>
+                                        <polygon points="38,49 42,49 40,51.5" fill="#FF758F"/>
+                                    </svg>
+                                </div>
+                                <span class="block font-display font-bold text-xs text-charcoal mt-1">Chiquito Jr</span>
+                            </button>
+
+                            <!-- Chiquito -->
+                            <button onclick="interactPet('Chiquito', 'meow', this)" class="bg-cream hover:bg-amber-50 border border-amber-200 rounded-2xl p-2 text-center transition active:scale-95">
+                                <div class="w-11 h-11 mx-auto">
+                                    <svg viewBox="0 0 80 80" class="w-full h-full">
+                                        <circle cx="40" cy="44" r="24" fill="#FFFFFF" stroke="#2B2426" stroke-width="2.5"/>
+                                        <path d="M 18 36 C 22 20, 58 20, 62 36 C 48 31, 32 31, 18 36 Z" fill="#E68A3E"/>
+                                        <polygon points="20,30 18,10 35,23" fill="#E68A3E" stroke="#2B2426" stroke-width="2.5"/>
+                                        <polygon points="45,23 62,10 60,30" fill="#E68A3E" stroke="#2B2426" stroke-width="2.5"/>
+                                        <circle cx="32" cy="44" r="3.2" fill="#2B2426"/>
+                                        <circle cx="48" cy="44" r="3.2" fill="#2B2426"/>
+                                        <polygon points="38,49 42,49 40,51.5" fill="#FF758F"/>
+                                    </svg>
+                                </div>
+                                <span class="block font-display font-bold text-xs text-charcoal mt-1">Chiquito</span>
+                            </button>
+
+                            <!-- Messi (Perrito gris/negro con cejas y hocico miel y dientitos) -->
+                            <button onclick="interactPet('Messi', 'bark', this)" class="bg-cream hover:bg-slate-100 border border-slate-300 rounded-2xl p-2 text-center transition active:scale-95">
+                                <div class="w-11 h-11 mx-auto">
+                                    <svg viewBox="0 0 80 80" class="w-full h-full">
+                                        <!-- Orejitas caídas peludas -->
+                                        <ellipse cx="17" cy="36" rx="7" ry="11" transform="rotate(20 17 36)" fill="#2E2E34" stroke="#1E1E24" stroke-width="2"/>
+                                        <ellipse cx="63" cy="36" rx="7" ry="11" transform="rotate(-20 63 36)" fill="#2E2E34" stroke="#1E1E24" stroke-width="2"/>
+                                        <!-- Cabeza peludita gris/negra -->
+                                        <circle cx="40" cy="44" r="23" fill="#3A3A42" stroke="#1E1E24" stroke-width="2.5"/>
+                                        <!-- Cejitas color miel/crema -->
+                                        <ellipse cx="31" cy="35" rx="4.5" ry="2.5" transform="rotate(-12 31 35)" fill="#DDB892"/>
+                                        <ellipse cx="49" cy="35" rx="4.5" ry="2.5" transform="rotate(12 49 35)" fill="#DDB892"/>
+                                        <!-- Hocico peludito color miel/crema -->
+                                        <ellipse cx="40" cy="52" rx="13" ry="10" fill="#E6CCB2"/>
+                                        <!-- Ojos redondos oscuros tiernos -->
+                                        <circle cx="31" cy="42" r="3.6" fill="#111115"/>
+                                        <circle cx="32" cy="41" r="1.2" fill="#FFFFFF"/>
+                                        <circle cx="49" cy="42" r="3.6" fill="#111115"/>
+                                        <circle cx="50" cy="41" r="1.2" fill="#FFFFFF"/>
+                                        <!-- Naricita negra y dientitos de abajo -->
+                                        <ellipse cx="40" cy="48" rx="4" ry="2.8" fill="#111115"/>
+                                        <path d="M 34 55 Q 40 58 46 55" fill="none" stroke="#2B2426" stroke-width="2" stroke-linecap="round"/>
+                                        <rect x="37.5" y="54" width="2" height="2.2" rx="0.5" fill="#FFFFFF"/>
+                                        <rect x="40.5" y="54" width="2" height="2.2" rx="0.5" fill="#FFFFFF"/>
+                                    </svg>
+                                </div>
+                                <span class="block font-display font-bold text-xs text-charcoal mt-1">Messi 🐶</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button onclick="navigateWithChiquitoJr('gallery')" class="btn-musubi w-full font-display font-bold text-base py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2">
+                        <span>Ver nuestros recuerdos, Amor</span>
+                        <span>📸</span>
+                    </button>
+                </div>
+
+                <!-- =========================================================
+                     SUB-VISTA B: GALERÍA POLAROID 3D (Con Empujón de Chiquito Jr)
+                     ========================================================= -->
+                <div id="tab-gallery" class="hub-card hidden glass-card rounded-[2.2rem] p-6 sm:p-8 border-2 border-cometBlue/30">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="bg-nightDeep text-cometBlue text-xs font-bold px-3 py-1 rounded-full">📸 Memorias bajo las estrellas</span>
+                        <label for="photo-upload" class="cursor-pointer bg-rose-50 hover:bg-rose-100 text-musubiRed text-xs font-bold px-3 py-1.5 rounded-full border border-cometPink/50 transition">
+                            + Agregar o cambiar foto
+                            <input type="file" id="photo-upload" accept="image/*" class="sr-only">
+                        </label>
+                    </div>
+
+                    <h2 class="text-2xl font-bold text-charcoal mb-1">Nuestros momentos, Amor</h2>
+                    <p class="text-xs text-charcoalLight mb-2">Recorre nuestras fotos y el video; voltea cada Polaroid para leer su mensaje ✨</p>
+                    <p id="polaroid-status" role="status" aria-live="polite" class="text-xs text-charcoalLight mb-3">Las fotos que agregues se guardan en este navegador.</p>
+
+                    <!-- Tarjeta Polaroid con Flip 3D -->
+                    <div class="perspective-1000 w-full max-w-[320px] mx-auto mb-4">
+                        <div id="polaroid-card" role="button" tabindex="0" aria-label="Voltear la foto para leer la nota" aria-pressed="false" onclick="flipPolaroid()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipPolaroid()}" class="transform-style-3d relative w-full h-[340px] cursor-pointer">
+                            
+                            <!-- CARA FRONTAL -->
+                            <div class="backface-hidden absolute inset-0 bg-white p-3.5 pb-12 rounded-2xl shadow-xl border border-stone-200 flex flex-col">
+                                <div id="polaroid-image-box" class="w-full h-60 rounded-xl overflow-hidden bg-cream flex items-center justify-center relative">
+                                </div>
+                                <div class="mt-3 flex items-center justify-between gap-2 px-1">
+                                    <p id="polaroid-caption" class="polaroid-caption font-display font-bold text-sm text-charcoal">28 de Abril, 2026</p>
+                                    <span class="text-xs text-musubiRed font-semibold">↻ Voltear</span>
+                                </div>
+                            </div>
+
+                            <!-- CARA TRASERA (Estilo nota manuscrita Your Name) -->
+                            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-cream p-6 rounded-2xl shadow-xl border-2 border-cometPink/50 flex flex-col justify-between text-center">
+                                <div class="text-xs font-bold uppercase tracking-widest text-musubiRed" id="polaroid-date">
+                                    28 de Abril, 2026
+                                </div>
+                                <p id="polaroid-secret-note" class="font-hand text-2xl text-charcoal leading-snug my-auto">
+                                    "Ese día te elegí como mi novia y empezó la historia que quiero seguir escribiendo contigo, mi amor."
+                                </p>
+                                <div class="text-xl">☄️🐾❤️</div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button onclick="swipePreviousPolaroid()" aria-label="Recuerdo anterior" class="bg-white/80 hover:bg-white text-charcoal border border-cometBlue/40 font-display font-bold text-sm py-3.5 px-4 rounded-2xl transition">← Anterior</button>
+                        <button onclick="swipeNextPolaroid()" class="btn-musubi flex-1 font-display font-bold text-sm sm:text-base py-3.5 px-3 rounded-2xl flex items-center justify-center gap-2">
+                            <span>Siguiente recuerdo</span>
+                            <span>🐾</span>
+                        </button>
+                    </div>
+                    <p id="polaroid-position" class="mt-2 text-center text-xs font-semibold text-charcoalLight" aria-live="polite"></p>
+                </div>
+
+                <!-- =========================================================
+                     SUB-VISTA C: VALES PARA AMOR (Sellados por Messi 🐶)
+                     ========================================================= -->
+                <div id="tab-coupons" class="hub-card hidden glass-card rounded-[2.2rem] p-6 sm:p-8 border-2 border-cometBlue/30">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1 rounded-full">🎟️ Cuponera Oficial pa mi muje</span>
+                        <!-- Avatar mini de Messi Inspector -->
+                        <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-full">
+                            <span class="text-sm">🐶</span>
+                            <span class="text-[11px] font-bold text-charcoal">Certificado por Messi</span>
+                        </div>
+                    </div>
+
+                    <h2 class="text-2xl font-bold text-charcoal mb-1">Vales especiales para ti, Amor</h2>
+                    <p class="text-xs text-charcoalLight mb-5">Toca "Canjear" y Messi pondrá su huella oficial de aprobación.</p>
+
+                    <div class="space-y-3.5" id="coupons-list">
+                        <!-- Cupón 1 -->
+                        <div class="coupon-item bg-cream border-2 border-dashed border-musubiRed/50 rounded-2xl p-4 flex items-center justify-between gap-3 relative overflow-hidden">
+                            <div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-lg">🍣</span>
+                                    <h3 class="font-display font-bold text-base text-charcoal">Cena de tu comida favorita, yo como cualquier vaina chabocha</h3>
+                                </div>
+                                <p class="text-xs text-charcoalLight mt-0.5">Tú eliges el lugar o lo que quieras que cocinemos juntos. (No vale que me digas que escoja yo porque pa eso ta el cupón)</p>
+                            </div>
+                            <button onclick="redeemCouponWithMessi(this)" class="bg-musubiRed hover:bg-rose-600 text-white font-display font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm transition shrink-0">
+                                Canjear 🐶
+                            </button>
+                            <div class="stamp-badge hidden absolute right-4 top-1/2 -translate-y-1/2 -rotate-12 border-4 border-musubiRed text-musubiRed font-display font-black text-xs px-3 py-1.5 rounded-xl bg-white/95 shadow-md pointer-events-none">
+                                ¡APROBADO POR MESSI! 🐾
+                            </div>
+                        </div>
+
+                        <!-- Cupón 2 -->
+                        <div class="coupon-item bg-cream border-2 border-dashed border-musubiRed/50 rounded-2xl p-4 flex items-center justify-between gap-3 relative overflow-hidden">
+                            <div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-lg">☄️</span>
+                                    <h3 class="font-display font-bold text-base text-charcoal">Maratón de peliculas, maste che, o lo que ute quiera</h3>
+                                </div>
+                                <p class="text-xs text-charcoalLight mt-0.5">Volver a ver Your Name abrazados con Kenai, Chiquito, Chiquito Jr y Messi.</p>
+                            </div>
+                            <button onclick="redeemCouponWithMessi(this)" class="bg-musubiRed hover:bg-rose-600 text-white font-display font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm transition shrink-0">
+                                Canjear 🐶
+                            </button>
+                            <div class="stamp-badge hidden absolute right-4 top-1/2 -translate-y-1/2 -rotate-12 border-4 border-musubiRed text-musubiRed font-display font-black text-xs px-3 py-1.5 rounded-xl bg-white/95 shadow-md pointer-events-none">
+                                ¡APROBADO POR MESSI! 🐾
+                            </div>
+                        </div>
+
+                        <!-- Cupón 3 -->
+                        <div class="coupon-item bg-cream border-2 border-dashed border-musubiRed/50 rounded-2xl p-4 flex items-center justify-between gap-3 relative overflow-hidden">
+                            <div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-lg">💆‍♀️</span>
+                                    <h3 class="font-display font-bold text-base text-charcoal">Tarde de consentir a mi Amor</h3>
+                                </div>
+                                <p class="text-xs text-charcoalLight mt-0.5">Masajes, snacks favoritos y cero preocupaciones hoy.</p>
+                            </div>
+                            <button onclick="redeemCouponWithMessi(this)" class="bg-musubiRed hover:bg-rose-600 text-white font-display font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm transition shrink-0">
+                                Canjear 🐶
+                            </button>
+                            <div class="stamp-badge hidden absolute right-4 top-1/2 -translate-y-1/2 -rotate-12 border-4 border-musubiRed text-musubiRed font-display font-black text-xs px-3 py-1.5 rounded-xl bg-white/95 shadow-md pointer-events-none">
+                                ¡APROBADO POR MESSI! 🐾
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =========================================================
+                     SUB-VISTA D: EL FRASCO DE ESTRELLAS Y RAZONES PARA AMOR
+                     ========================================================= -->
+                <div id="tab-jar" class="hub-card hidden glass-card rounded-[2.2rem] p-6 sm:p-8 border-2 border-cometBlue/30 text-center">
+                    <span class="inline-block bg-nightDeep text-cometBlue text-xs font-bold px-3 py-1 rounded-full mb-2">✨ Frasco de Polvo de Estrellas</span>
+                    <h2 class="text-2xl font-bold text-charcoal mb-1">Razones por las que te amo, Amor</h2>
+                    <p class="text-xs text-charcoalLight mb-4">Toca el frasco para sacar un fragmento de estrella con un mensaje para ti.</p>
+
+                    <!-- Frasco Estelar SVG Interactivo -->
+                    <button type="button" onclick="pullReasonFromJar()" aria-label="Sacar una razón del frasco de estrellas" class="w-44 h-48 mx-auto my-2 cursor-pointer relative group border-0 bg-transparent p-0">
+                        <svg id="reasons-jar-svg" viewBox="0 0 180 200" class="w-full h-full">
+                            <!-- Tapa con hilo rojo Musubi atado -->
+                            <rect x="52" y="14" width="76" height="18" rx="6" fill="#3B1E54" stroke="#2B2426" stroke-width="3.5"/>
+                            <rect x="46" y="28" width="88" height="10" rx="5" fill="#E63946" stroke="#2B2426" stroke-width="3"/>
+                            <!-- Cuerpo de cristal nocturno -->
+                            <path d="M 48 38 L 132 38 L 146 62 L 146 172 C 146 184, 136 190, 124 190 L 56 190 C 44 190, 34 184, 34 172 L 34 62 Z" fill="#1D1E4E" fill-opacity="0.88" stroke="#2B2426" stroke-width="3.5"/>
+                            <!-- Estrellitas luminosas y ovillos dentro -->
+                            <polygon points="65,145 69,155 80,155 71,161 74,171 65,165 56,171 59,161 50,155 61,155" fill="#FFD166"/>
+                            <polygon points="115,142 119,152 130,152 121,158 124,168 115,162 106,168 109,158 100,152 111,152" fill="#72EFDD"/>
+                            <polygon points="90,115 94,125 105,125 96,131 99,141 90,135 81,141 84,131 75,125 86,125" fill="#FF758F"/>
+                            <circle cx="62" cy="118" r="4" fill="#FFFFFF"/>
+                            <circle cx="120" cy="112" r="4" fill="#FFD166"/>
+
+                            <!-- Etiqueta del frasco -->
+                            <rect x="35" y="70" width="110" height="32" rx="8" fill="#FFFFFF" stroke="#FF758F" stroke-width="2"/>
+                            <text x="90" y="90" text-anchor="middle" font-family="Fredoka" font-weight="bold" font-size="12" fill="#2B2426">Agita amor ✨</text>
+                        </svg>
+                    </button>
+
+                    <!-- Tarjeta emergente con la razón extraída -->
+                    <div id="reason-note-box" class="mt-4 bg-cream border-2 border-cometPink rounded-2xl p-5 min-h-[105px] flex flex-col items-center justify-center relative">
+                        <span class="text-xs font-bold text-musubiRed uppercase tracking-wider mb-1" id="reason-counter">Estrella #1 • Para Amor</span>
+                        <p id="reason-text" class="font-display font-semibold text-lg text-charcoal">
+                            "Porque desde el 28 de abril de 2026 cada día contigo se siente como nuestra escena favorita de Your Name."
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- =============================================================
+                 BARRA DE NAVEGACIÓN INFERIOR (Dock Estelar)
+                 ============================================================= -->
+            <nav aria-label="Secciones principales" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 bg-white/95 backdrop-blur-md px-3 py-2.5 rounded-full shadow-2xl border-2 border-cometBlue/50 flex items-center gap-1.5 sm:gap-3">
+                <button onclick="navigateWithChiquitoJr('home')" data-tab="home" aria-current="page" class="nav-pill bg-musubiRed text-white font-display font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full flex items-center gap-1.5 transition">
+                    <span>☄️</span>
+                    <span>Inicio</span>
+                </button>
+                <button onclick="navigateWithChiquitoJr('gallery')" data-tab="gallery" class="nav-pill text-charcoalLight hover:bg-rose-50 font-display font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full flex items-center gap-1.5 transition">
+                    <span>📸</span>
+                    <span>Fotos</span>
+                </button>
+                <button onclick="navigateWithChiquitoJr('coupons')" data-tab="coupons" class="nav-pill text-charcoalLight hover:bg-rose-50 font-display font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full flex items-center gap-1.5 transition">
+                    <span>🎟️</span>
+                    <span>Vales</span>
+                </button>
+                <button onclick="navigateWithChiquitoJr('jar')" data-tab="jar" class="nav-pill text-charcoalLight hover:bg-rose-50 font-display font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full flex items-center gap-1.5 transition">
+                    <span>✨</span>
+                    <span>Razones</span>
+                </button>
+            </nav>
+
+        </section>
+
+    </main>
+
+    <!-- Elemento de audio oculto para su canción MP3 personalizada -->
+    <audio id="custom-audio-player" loop></audio>
+
+    <script>
+        /* =====================================================================
+           1. AMBIENTACIÓN YOUR NAME: Estrellas, Cometa Tiamat y Tema Kataware-doki
+           ===================================================================== */
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function createStarfield() {
+            const container = document.getElementById('stars-container');
+            const starCount = 55;
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                const size = Math.random() * 2.8 + 1;
+                star.className = 'absolute rounded-full bg-white star-twinkle';
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 85 + '%';
+                star.style.setProperty('--dur', (2 + Math.random() * 4) + 's');
+                star.style.setProperty('--delay', (Math.random() * 3) + 's');
+                container.appendChild(star);
+            }
+        }
+        createStarfield();
+
+        // Animación periódica del Cometa Tiamat cruzando el cielo
+        function launchTiamatComet() {
+            if (prefersReducedMotion) return;
+            const comet = document.getElementById('tiamat-comet');
+            gsap.killTweensOf(comet);
+            gsap.fromTo(comet,
+                { x: -100, y: 20, opacity: 0 },
+                {
+                    x: window.innerWidth + 450,
+                    y: window.innerHeight * 0.35,
+                    opacity: 0.95,
+                    duration: 3.2,
+                    ease: 'power1.inOut',
+                    onComplete: () => {
+                        gsap.set(comet, { opacity: 0 });
+                    }
+                }
+            );
+        }
+        setTimeout(launchTiamatComet, 1200);
+        setInterval(launchTiamatComet, 14000);
+
+        let isTwilightMode = false;
+        function toggleSkyTheme() {
+            isTwilightMode = !isTwilightMode;
+            const body = document.body;
+            const icon = document.getElementById('theme-icon');
+            const label = document.getElementById('theme-label');
+
+            if (isTwilightMode) {
+                body.classList.remove('theme-night');
+                body.classList.add('theme-twilight');
+                icon.textContent = '🌅';
+                label.textContent = 'Kataware-doki';
+            } else {
+                body.classList.remove('theme-twilight');
+                body.classList.add('theme-night');
+                icon.textContent = '🌌';
+                label.textContent = 'Noche Estrellada';
+            }
+            document.getElementById('theme-toggle-btn').setAttribute('aria-pressed', String(isTwilightMode));
+            launchTiamatComet();
+        }
+
+        /* =====================================================================
+           2. SISTEMA DE AUDIO (Melodía estilo Your Name + Maullidos + Ladrido Messi + MP3)
+           ===================================================================== */
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let melodyInterval = null;
+        let usingCustomMp3 = false;
+        let activeAudioUrl = null;
+        const customAudioEl = document.getElementById('custom-audio-player');
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playMeowSound() {
+            try {
+                initAudioContext();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(530, now);
+                osc.frequency.exponentialRampToValueAtTime(860, now + 0.14);
+                osc.frequency.exponentialRampToValueAtTime(460, now + 0.42);
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.16, now + 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.46);
+            } catch (error) {
+                console.error('No se pudo reproducir el maullido de Chiquito.', error);
+            }
+        }
+
+        function playMessiBarkSound() {
+            try {
+                initAudioContext();
+                const now = audioCtx.currentTime;
+                // Doble "Guau-guau" tierno de perrito pequeño
+                [0, 0.16].forEach((offset) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(290, now + offset);
+                    osc.frequency.exponentialRampToValueAtTime(420, now + offset + 0.05);
+                    osc.frequency.exponentialRampToValueAtTime(210, now + offset + 0.12);
+                    gain.gain.setValueAtTime(0.001, now + offset);
+                    gain.gain.linearRampToValueAtTime(0.12, now + offset + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.13);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + offset);
+                    osc.stop(now + offset + 0.14);
+                });
+            } catch (error) {
+                console.error('No se pudo reproducir el ladrido de Messi.', error);
+            }
+        }
+
+        function playStarChime() {
+            try {
+                initAudioContext();
+                const notes = [587.33, 739.99, 880.00, 1174.66]; // Re, Fa#, La, Re agudo
+                notes.forEach((freq, idx) => {
+                    const now = audioCtx.currentTime + idx * 0.07;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.linearRampToValueAtTime(0.09, now + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.46);
+                });
+            } catch (error) {
+                console.error('No se pudo reproducir el sonido de estrella.', error);
+            }
+        }
+
+        // Melodía de piano nostálgica inspirada en Katawaredoki / Sparkle
+        function startBackgroundMusic() {
+            isMusicPlaying = true;
+            updateMusicUI();
+
+            if (usingCustomMp3) {
+                playCustomAudio();
+                return;
+            }
+
+            initAudioContext();
+            const sequence = [
+                587.33, 659.25, 739.99, 880.00, 739.99, 659.25,
+                493.88, 587.33, 659.25, 739.99, 659.25, 587.33,
+                440.00, 587.33, 659.25, 880.00, 987.77, 880.00
+            ];
+            let step = 0;
+
+            if (melodyInterval) clearInterval(melodyInterval);
+            melodyInterval = setInterval(() => {
+                if (!isMusicPlaying || usingCustomMp3) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(sequence[step % sequence.length], now);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.045, now + 0.06);
+                gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.05);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 1.1);
+                step++;
+            }, 560);
+        }
+
+        function playCustomAudio() {
+            customAudioEl.play().then(() => {
+                gsap.to(customAudioEl, { volume: 0.8, duration: 2 });
+            }).catch(error => {
+                isMusicPlaying = false;
+                updateMusicUI();
+                console.error('No se pudo reproducir el archivo de audio seleccionado.', error);
+            });
+        }
+
+        function toggleAudio() {
+            isMusicPlaying = !isMusicPlaying;
+            if (usingCustomMp3) {
+                if (isMusicPlaying) playCustomAudio();
+                else customAudioEl.pause();
+            }
+            updateMusicUI();
+        }
+
+        function updateMusicUI() {
+            const disc = document.getElementById('vinyl-disc');
+            const icon = document.getElementById('music-status-icon');
+            if (isMusicPlaying) {
+                disc.classList.add('vinyl-spinning');
+                icon.textContent = '🔊';
+            } else {
+                disc.classList.remove('vinyl-spinning');
+                icon.textContent = '🔇';
+            }
+            document.getElementById('toggle-music-btn').setAttribute('aria-pressed', String(isMusicPlaying));
+        }
+
+        document.getElementById('mp3-upload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const previousAudioUrl = activeAudioUrl;
+            activeAudioUrl = URL.createObjectURL(file);
+            usingCustomMp3 = true;
+            if (melodyInterval) clearInterval(melodyInterval);
+            customAudioEl.src = activeAudioUrl;
+            if (previousAudioUrl) URL.revokeObjectURL(previousAudioUrl);
+            document.getElementById('song-label').textContent = file.name.length > 18
+                ? file.name.slice(0, 15) + '...'
+                : file.name;
+            startBackgroundMusic();
+            spawnStarBurst({ clientX: window.innerWidth - 100, clientY: 50 });
+        });
+
+        /* =====================================================================
+           3. DESPERTAR A CHIQUITO -> TRANSICIÓN CON CHIQUITO JR Y EL HILO ROJO
+           ===================================================================== */
+        if (!prefersReducedMotion) {
+            gsap.to('#zzz-1', { y: -12, opacity: 0.3, duration: 1.5, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+            gsap.to('#zzz-2', { y: -16, opacity: 0.2, duration: 1.8, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 0.3 });
+            gsap.to('#zzz-3', { y: -20, opacity: 0.1, duration: 2.1, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 0.6 });
+        }
+
+        function wakeUpChiquito() {
+            const btn = document.getElementById('wake-up-btn');
+            btn.disabled = true;
+            window.scrollTo(0, 0);
+
+            startBackgroundMusic();
+            playMeowSound();
+            launchTiamatComet();
+
+            document.getElementById('chiquito-sleeping-eyes').classList.add('hidden');
+            document.getElementById('chiquito-awake-eyes').classList.remove('hidden');
+            document.getElementById('zzz-1').classList.add('hidden');
+            document.getElementById('zzz-2').classList.add('hidden');
+            document.getElementById('zzz-3').classList.add('hidden');
+            document.getElementById('chiquito-sleeping-svg').classList.remove('belly-breathe');
+
+            if (!prefersReducedMotion) {
+                gsap.fromTo('#chiquito-sleeping-svg',
+                    { scale: 0.97 },
+                    { scale: 1.04, duration: 0.16, yoyo: true, repeat: 1, ease: 'power2.out', clearProps: 'transform' }
+                );
+            }
+
+            const widget = document.getElementById('music-widget');
+            widget.classList.remove('opacity-0');
+
+            setTimeout(() => {
+                runChiquitoJrTransition(
+                    document.getElementById('screen-welcome'),
+                    document.getElementById('screen-pin')
+                );
+            }, 550);
+        }
+
+        let isTransitioning = false;
+
+        function runChiquitoJrTransition(outgoingEl, incomingEl, onCompleteCallback) {
+            if (isTransitioning) return;
+            isTransitioning = true;
+
+            const runner = document.getElementById('chiquito-jr-runner');
+            if (prefersReducedMotion) {
+                gsap.killTweensOf([outgoingEl, incomingEl]);
+                incomingEl.classList.remove('hidden');
+                outgoingEl.classList.add('hidden');
+                gsap.set([outgoingEl, incomingEl], { clearProps: 'transform,opacity' });
+                runner.classList.add('hidden');
+                isTransitioning = false;
+                if (onCompleteCallback) onCompleteCallback();
+                return;
+            }
+
+            gsap.killTweensOf([outgoingEl, incomingEl]);
+            incomingEl.classList.remove('hidden');
+            gsap.set(incomingEl, { x: 16, opacity: 0 });
+            gsap.set(outgoingEl, { x: 0, opacity: 1 });
+            runner.classList.add('hidden');
+
+            const tl = gsap.timeline({
+                onComplete: () => {
+                    outgoingEl.classList.add('hidden');
+                    gsap.set([outgoingEl, incomingEl], { clearProps: 'transform,opacity' });
+                    isTransitioning = false;
+                    if (onCompleteCallback) onCompleteCallback();
+                }
+            });
+
+            tl.to(outgoingEl, { x: -10, opacity: 0, duration: 0.16, ease: 'power2.in' }, 0);
+            tl.to(incomingEl, { x: 0, opacity: 1, duration: 0.22, ease: 'power2.out' }, 0.035);
+        }
+
+        /* =====================================================================
+           4. PUERTA DE KENAI: PIN POR DEFECTO 2804 (28 de Abril)
+           ===================================================================== */
+        let secretPin = "2804";
+        let currentPinInput = "";
+        let pinCheckTimeout = null;
+        let isPinChecking = false;
+
+        function togglePinEditor() {
+            document.getElementById('pin-editor-box').classList.toggle('hidden');
+        }
+
+        function saveNewPin() {
+            const val = document.getElementById('new-pin-input').value.trim();
+            if (/^\d{4}$/.test(val)) {
+                secretPin = val;
+                document.getElementById('pin-editor-box').classList.add('hidden');
+                clearPin();
+                document.getElementById('pin-message').textContent = 'Clave actualizada. Ingresa los cuatro dígitos para continuar.';
+            } else {
+                document.getElementById('pin-message').textContent = 'La clave debe tener exactamente cuatro números.';
+            }
+        }
+
+        function pressPinDigit(digit) {
+            if (currentPinInput.length >= 4) return;
+            currentPinInput += digit;
+            updatePinDots();
+            if (currentPinInput.length === 4 && !pinCheckTimeout) {
+                pinCheckTimeout = setTimeout(checkPin, 220);
+            }
+        }
+
+        function clearPin() {
+            if (pinCheckTimeout) clearTimeout(pinCheckTimeout);
+            pinCheckTimeout = null;
+            isPinChecking = false;
+            currentPinInput = "";
+            updatePinDots();
+            document.getElementById('kenai-paws-cover').classList.add('opacity-0');
+        }
+
+        function updatePinDots() {
+            const dots = document.querySelectorAll('.pin-dot');
+            dots.forEach((dot, idx) => {
+                if (idx < currentPinInput.length) {
+                    dot.textContent = '🐾';
+                    dot.classList.add('bg-rose-50', 'border-musubiRed');
+                } else {
+                    dot.textContent = '';
+                    dot.classList.remove('bg-rose-50', 'border-musubiRed');
+                }
+            });
+            document.getElementById('pin-dots').setAttribute('aria-label', `Clave: ${currentPinInput.length} de 4 dígitos ingresados`);
+        }
+
+        function checkPin() {
+            if (isPinChecking || currentPinInput.length !== 4) return;
+            if (pinCheckTimeout) clearTimeout(pinCheckTimeout);
+            pinCheckTimeout = null;
+            isPinChecking = true;
+
+            if (currentPinInput === secretPin) {
+                window.scrollTo(0, 0);
+                playStarChime();
+                launchTiamatComet();
+                spawnStarBurst({ clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 });
+                document.getElementById('pin-message').innerHTML = `<span class="text-musubiRed font-bold">¡Bienvenida a nuestro universo! jiji ❤️</span>`;
+
+                setTimeout(() => {
+                    runChiquitoJrTransition(
+                        document.getElementById('screen-pin'),
+                        document.getElementById('screen-hub'),
+                        () => {
+                            animatePerchedCatEntrance();
+                            navigateToPendingTab();
+                        }
+                    );
+                }, 400);
+            } else {
+                document.getElementById('kenai-paws-cover').classList.remove('opacity-0');
+                document.getElementById('pin-message').innerHTML = `<span class="text-musubiRed font-bold">Kenai dice que esa no es jiji... (Pista: El día que empezó nuestra historia - DDMM ✨)</span>`;
+                if (!prefersReducedMotion) {
+                    gsap.killTweensOf('#kenai-guardian-container');
+                    gsap.fromTo('#kenai-guardian-container',
+                        { x: -4 },
+                        { x: 4, duration: 0.06, repeat: 3, yoyo: true, clearProps: 'transform' }
+                    );
+                }
+                setTimeout(() => {
+                    clearPin();
+                    document.getElementById('pin-message').textContent = 'Pista: El día que empezó nuestra historia (DDMM) ✨';
+                }, 1100);
+            }
+        }
+
+        /* =====================================================================
+           5. HUB PRINCIPAL Y NAVEGACIÓN CON CHIQUITO JR
+           ===================================================================== */
+        let currentTab = 'home';
+        let pendingTab = null;
+
+        function animatePerchedCatEntrance() {
+            if (prefersReducedMotion) {
+                gsap.set('#perched-chiquito-jr', { clearProps: 'transform,opacity' });
+                return;
+            }
+            gsap.killTweensOf('#perched-chiquito-jr');
+            gsap.fromTo('#perched-chiquito-jr',
+                { scale: 0.94, opacity: 0 },
+                { scale: 1, opacity: 1, duration: 0.2, ease: 'power2.out', clearProps: 'transform,opacity' }
+            );
+        }
+
+        function petPerchedCat() {
+            playMeowSound();
+            if (!prefersReducedMotion) gsap.fromTo('#perched-chiquito-jr',
+                { scale: 1 },
+                { scale: 1.08, duration: 0.12, yoyo: true, repeat: 1, clearProps: 'transform' }
+            );
+            const rect = document.getElementById('perched-chiquito-jr').getBoundingClientRect();
+            spawnStarBurst({ clientX: rect.left + 40, clientY: rect.top + 20 });
+        }
+
+        function navigateToPendingTab() {
+            const targetTab = pendingTab;
+            pendingTab = null;
+            if (targetTab && targetTab !== currentTab) {
+                navigateWithChiquitoJr(targetTab);
+            }
+        }
+
+        function interactPet(name, soundType, el) {
+            if (soundType === 'bark') playMessiBarkSound();
+            else playMeowSound();
+
+            if (!prefersReducedMotion) {
+                gsap.killTweensOf(el);
+                gsap.fromTo(el, { opacity: 0.78 }, { opacity: 1, duration: 0.12, yoyo: true, repeat: 1, clearProps: 'opacity' });
+            }
+            const rect = el.getBoundingClientRect();
+            spawnStarBurst({ clientX: rect.left + rect.width / 2, clientY: rect.top });
+        }
+
+        function navigateWithChiquitoJr(targetTab) {
+            if (isTransitioning) {
+                pendingTab = targetTab === currentTab ? null : targetTab;
+                return;
+            }
+            if (targetTab === currentTab) return;
+            if (currentTab === 'gallery' && targetTab !== 'gallery') pauseCurrentMemoryVideo();
+            window.scrollTo(0, 0);
+
+            const oldCard = document.getElementById(`tab-${currentTab}`);
+            const newCard = document.getElementById(`tab-${targetTab}`);
+
+            document.querySelectorAll('.nav-pill').forEach(btn => {
+                btn.classList.toggle('bg-musubiRed', btn.dataset.tab === targetTab);
+                btn.classList.toggle('text-white', btn.dataset.tab === targetTab);
+                btn.classList.toggle('text-charcoalLight', btn.dataset.tab !== targetTab);
+                if (btn.dataset.tab === targetTab) btn.setAttribute('aria-current', 'page');
+                else btn.removeAttribute('aria-current');
+            });
+
+            gsap.to('#perched-chiquito-jr', { opacity: 0, duration: 0.15 });
+
+            runChiquitoJrTransition(oldCard, newCard, () => {
+                currentTab = targetTab;
+                animatePerchedCatEntrance();
+                navigateToPendingTab();
+            });
+        }
+
+        /* =====================================================================
+           6. CONTADOR EN VIVO DESDE EL 28 DE ABRIL DE 2026 (2026-04-28T00:00:00)
+           ===================================================================== */
+        const relationshipStart = new Date('2026-04-28T00:00:00');
+
+        function updateTogetherCounter() {
+            const now = new Date();
+            const diff = Math.max(0, now - relationshipStart);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / 1000 / 60) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('count-days').textContent = days;
+            document.getElementById('count-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('count-mins').textContent = String(mins).padStart(2, '0');
+            document.getElementById('count-secs').textContent = String(secs).padStart(2, '0');
+        }
+        setInterval(updateTogetherCounter, 1000);
+        updateTogetherCounter();
+
+        /* =====================================================================
+           7. GALERÍA POLAROID 3D + EMPUJÓN DE CHIQUITO JR
+           ===================================================================== */
+        const memories = [
+            {
+                caption: "La pregunta más bonita",
+                date: "Nuestra propuesta",
+                note: "\"Ese día te pregunté si querías ser mi novia y me hiciste el hombre más feliz al decir que sí. Desde entonces, te elijo una y otra vez, mi amor.\"",
+                bg: "#1D1E4E",
+                emoji: "💐❤️",
+                image: "assets/propuesta-de-novios.webp"
+            },
+            {
+                caption: "Nuestra primera foto de novios",
+                date: "Nuestro primer retrato",
+                note: "\"Nuestra primera foto como novios. Me encanta guardar este recuerdo de la mujer que hace tan felices mis días.\"",
+                bg: "#3B1E54",
+                emoji: "📸❤️",
+                image: "assets/nuestra-primera-foto-de-novios.webp"
+            },
+            {
+                caption: "Nuestro primer viaje juntos",
+                date: "La primera aventura",
+                note: "\"En nuestro primer viaje confirmé que cualquier lugar es especial si lo recorro contigo. Quiero vivir muchas aventuras a tu lado.\"",
+                bg: "#1D1E4E",
+                emoji: "🌅💑",
+                image: "assets/nuestro-primer-viaje.webp"
+            },
+            {
+                caption: "Celebrando tu acto",
+                date: "Un momento para sentir orgullo",
+                note: "\"Que estes en todos los logros que tengo hacen que me sienta el mas feliz del mundo.\"",
+                bg: "#3B1E54",
+                emoji: "🎓✨",
+                image: "assets/acto-con-mi-novia.webp"
+            },
+            {
+                caption: "Una cena juntos",
+                date: "Un momento que sabe a hogar",
+                note: "\"No importa dónde cenemos: compartir la mesa contigo es uno de mis planes favoritos. A tu lado, cualquier lugar se siente como hogar.\"",
+                bg: "#7C2D5B",
+                emoji: "🍽️❤️",
+                image: "assets/cena-juntos.webp"
+            },
+            {
+                caption: "Día de skincare",
+                date: "Consentirnos juntos",
+                note: "\"Hasta nuestra rutina de skincare se vuelve especial cuando la comparto contigo. Me encanta cuidarte y verte sonreír, mi amor.\"",
+                bg: "#3B1E54",
+                emoji: "🧖‍♀️🧖‍♂️",
+                image: "assets/skincare.webp"
+            },
+            {
+                caption: "Mascarillas y besitos",
+                date: "Nuestra forma de cuidarnos",
+                note: "\"Entre mascarillas, risas y besitos, confirmo que cualquier plan es mi favorito si lo vivo contigo, mi novia hermosa.\"",
+                bg: "#2B1055",
+                emoji: "🧴😘",
+                image: "assets/skincare-2.webp"
+            },
+            {
+                caption: "My love",
+                date: "Un detalle que guardo con cariño",
+                note: "\"Gracias por cada detalle, mi amor. Me siento muy afortunado de ser tu novio y de compartir contigo hasta los días más sencillos.\"",
+                bg: "#2B1055",
+                emoji: "💐💖",
+                image: "assets/my-love.webp"
+            },
+            {
+                caption: "Un recuerdo para volver a ver",
+                date: "Nuestro video",
+                note: "\"Me encanta guardar estos momentos contigo para volver a verlos y recordar lo feliz que me hace estar a tu lado, mi novia hermosa.\"",
+                bg: "#1D1E4E",
+                emoji: "🎬❤️",
+                video: "assets/chuza-de-mi-bebe.mp4",
+                poster: "assets/nuestra-primera-foto-de-novios.webp"
+            }
+        ];
+
+        const memoryStorageKey = 'nuestro-universo-memories-v1';
+        let currentMemoryIdx = 0;
+        let isPolaroidFlipped = false;
+        let isChangingMemory = false;
+        let isUploadingPhoto = false;
+
+        try {
+            const savedPhotos = JSON.parse(localStorage.getItem(memoryStorageKey) || '[]');
+            if (!Array.isArray(savedPhotos)) throw new TypeError('El álbum guardado no tiene el formato esperado.');
+            savedPhotos.forEach((photo, index) => {
+                if (index < memories.length && typeof photo === 'string' && photo.startsWith('data:image/jpeg;base64,')) {
+                    memories[index].customImageUrl = photo;
+                    memories[index].caption = 'Tú y yo ❤️';
+                }
+            });
+        } catch (error) {
+            console.error('No se pudieron cargar las fotos guardadas en este navegador.', error);
+            document.getElementById('polaroid-status').textContent = 'No se pudieron leer las fotos guardadas en este navegador.';
+        }
+
+        function renderPolaroid() {
+            const item = memories[currentMemoryIdx];
+            const imgBox = document.getElementById('polaroid-image-box');
+
+            if (item.video) {
+                const video = document.createElement('video');
+                video.className = 'w-full h-full object-cover bg-nightDeep';
+                video.src = item.video;
+                video.poster = item.customImageUrl || item.poster;
+                video.controls = true;
+                video.playsInline = true;
+                video.preload = 'metadata';
+                video.setAttribute('aria-label', `Video: ${item.caption}`);
+                video.addEventListener('click', event => event.stopPropagation());
+                video.addEventListener('keydown', event => event.stopPropagation());
+                video.addEventListener('error', () => {
+                    console.error(`No se pudo cargar el video del recuerdo: ${item.video}`);
+                    document.getElementById('polaroid-status').textContent = 'No se pudo cargar el video. Comprueba que el servidor esté activo.';
+                });
+                imgBox.replaceChildren(video);
+                imgBox.style.backgroundColor = '';
+            } else if (item.customImageUrl) {
+                imgBox.style.backgroundColor = '';
+                imgBox.innerHTML = `<img src="${item.customImageUrl}" class="w-full h-full object-cover" alt="Nuestro recuerdo">`;
+            } else if (item.image) {
+                const image = document.createElement('img');
+                image.className = 'w-full h-full object-cover';
+                image.src = item.image;
+                image.alt = item.caption;
+                image.loading = 'lazy';
+                image.addEventListener('error', () => {
+                    console.error(`No se pudo cargar la foto del recuerdo: ${item.image}`);
+                    document.getElementById('polaroid-status').textContent = 'No se pudo cargar esta foto. Comprueba que los archivos del álbum estén en la carpeta assets.';
+                });
+                imgBox.replaceChildren(image);
+                imgBox.style.backgroundColor = '';
+            } else {
+                imgBox.style.backgroundColor = item.bg;
+                imgBox.innerHTML = `
+                    <div class="text-center p-4 text-white">
+                        <div class="text-6xl mb-3">${item.emoji}</div>
+                        <span class="text-xs font-semibold text-cometBlue bg-white/15 px-3 py-1 rounded-full">Recuerdo #${currentMemoryIdx + 1}</span>
+                    </div>
+                `;
+            }
+
+            document.getElementById('polaroid-caption').textContent = item.caption;
+            document.getElementById('polaroid-date').textContent = item.date;
+            document.getElementById('polaroid-secret-note').textContent = item.note;
+            document.getElementById('polaroid-position').textContent = `Recuerdo ${currentMemoryIdx + 1} de ${memories.length}`;
+            document.getElementById('polaroid-card').setAttribute('aria-label', `Recuerdo ${currentMemoryIdx + 1} de ${memories.length}. Voltear para leer la nota.`);
+        }
+
+        function flipPolaroid() {
+            const card = document.getElementById('polaroid-card');
+            isPolaroidFlipped = !isPolaroidFlipped;
+            if (isPolaroidFlipped) {
+                pauseCurrentMemoryVideo();
+                card.classList.add('rotate-y-180');
+            } else {
+                card.classList.remove('rotate-y-180');
+            }
+            card.setAttribute('aria-pressed', String(isPolaroidFlipped));
+        }
+
+        function pauseCurrentMemoryVideo() {
+            const video = document.querySelector('#polaroid-image-box video');
+            if (video) video.pause();
+        }
+
+        function changeMemory(direction) {
+            if (isChangingMemory) return;
+            isChangingMemory = true;
+            pauseCurrentMemoryVideo();
+
+            const card = document.getElementById('polaroid-card');
+
+            if (!prefersReducedMotion) playMeowSound();
+            const nextIndex = (currentMemoryIdx + direction + memories.length) % memories.length;
+
+            const showNextMemory = () => {
+                isPolaroidFlipped = false;
+                card.classList.remove('rotate-y-180');
+                card.setAttribute('aria-pressed', 'false');
+                currentMemoryIdx = nextIndex;
+                renderPolaroid();
+            };
+
+            if (prefersReducedMotion) {
+                showNextMemory();
+                isChangingMemory = false;
+                return;
+            }
+
+            gsap.killTweensOf(card);
+            gsap.set(card, { clearProps: 'transform,opacity' });
+            const tl = gsap.timeline();
+            tl.to(card, {
+                opacity: 0,
+                duration: 0.14,
+                ease: 'power2.in',
+                onComplete: () => {
+                    showNextMemory();
+                    gsap.set(card, { opacity: 0 });
+                }
+            });
+            tl.to(card, { opacity: 1, duration: 0.2, ease: 'power2.out', clearProps: 'opacity' });
+            tl.eventCallback('onComplete', () => {
+                isChangingMemory = false;
+            });
+        }
+
+        function swipeNextPolaroid() {
+            changeMemory(1);
+        }
+
+        function swipePreviousPolaroid() {
+            changeMemory(-1);
+        }
+
+        function preparePhotoForStorage(file) {
+            return new Promise((resolve, reject) => {
+                const objectUrl = URL.createObjectURL(file);
+                const image = new Image();
+                image.onload = () => {
+                    URL.revokeObjectURL(objectUrl);
+                    const maxDimension = 960;
+                    const scale = Math.min(1, maxDimension / Math.max(image.naturalWidth, image.naturalHeight));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+                    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+                    canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+                    resolve(canvas.toDataURL('image/jpeg', 0.76));
+                };
+                image.onerror = () => {
+                    URL.revokeObjectURL(objectUrl);
+                    reject(new Error('El navegador no pudo abrir este archivo de imagen.'));
+                };
+                image.src = objectUrl;
+            });
+        }
+
+        document.getElementById('photo-upload').addEventListener('change', async function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (isUploadingPhoto) return;
+            if (!file.type.startsWith('image/')) {
+                document.getElementById('polaroid-status').textContent = 'Elige un archivo de imagen para agregarlo al recuerdo.';
+                e.target.value = '';
+                return;
+            }
+            if (memories[currentMemoryIdx].video) {
+                document.getElementById('polaroid-status').textContent = 'Este recuerdo ya contiene un video; elige una Polaroid de foto para cambiar su imagen.';
+                e.target.value = '';
+                return;
+            }
+            if (file.size > 12 * 1024 * 1024) {
+                document.getElementById('polaroid-status').textContent = 'La foto debe pesar menos de 12 MB.';
+                e.target.value = '';
+                return;
+            }
+
+            isUploadingPhoto = true;
+            const memoryIndex = currentMemoryIdx;
+            const status = document.getElementById('polaroid-status');
+            status.textContent = 'Preparando y guardando tu foto...';
+            try {
+                const dataUrl = await preparePhotoForStorage(file);
+                memories[memoryIndex].customImageUrl = dataUrl;
+                memories[memoryIndex].caption = 'Tú y yo ❤️';
+                try {
+                    localStorage.setItem(memoryStorageKey, JSON.stringify(memories.map(memory => memory.customImageUrl || null)));
+                    status.textContent = `Foto guardada en este navegador · Recuerdo ${memoryIndex + 1} de ${memories.length}.`;
+                } catch (error) {
+                    console.error('La foto se muestra, pero no se pudo guardar en el almacenamiento del navegador.', error);
+                    status.textContent = 'La foto se muestra, pero el navegador no tuvo espacio para guardarla.';
+                }
+                if (currentMemoryIdx === memoryIndex) renderPolaroid();
+                spawnStarBurst({ clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 });
+            } catch (error) {
+                console.error('No se pudo preparar la foto seleccionada.', error);
+                status.textContent = 'No se pudo abrir esa foto. Prueba con otra imagen.';
+            } finally {
+                isUploadingPhoto = false;
+                e.target.value = '';
+            }
+        });
+
+        renderPolaroid();
+
+        /* =====================================================================
+           8. CANJEAR CUPONES CON SELLO DE MESSI 🐶
+           ===================================================================== */
+        function redeemCouponWithMessi(btnEl) {
+            const parent = btnEl.closest('.coupon-item');
+            const stamp = parent.querySelector('.stamp-badge');
+
+            if (btnEl.classList.contains('hidden')) return;
+            playMessiBarkSound();
+            setTimeout(playStarChime, 180);
+
+            btnEl.classList.add('hidden');
+            stamp.classList.remove('hidden');
+            stamp.setAttribute('role', 'status');
+
+            if (!prefersReducedMotion) {
+                gsap.killTweensOf(stamp);
+                gsap.fromTo(stamp,
+                    { scale: 0.92, opacity: 0, rotation: -14 },
+                    { scale: 1, opacity: 1, rotation: -10, duration: 0.24, ease: 'power2.out', clearProps: 'transform' }
+                );
+            } else {
+                stamp.style.opacity = '1';
+            }
+
+            const rect = parent.getBoundingClientRect();
+            spawnStarBurst({ clientX: rect.right - 80, clientY: rect.top + 35 });
+        }
+
+        /* =====================================================================
+           9. EL FRASCO DE ESTRELLAS Y RAZONES PARA AMOR
+           ===================================================================== */
+        const loveReasons = [
+            "Porque desde el 28 de abril de 2026, cada día contigo se siente como lo mejor que pudo haberme pasado en la vida.",
+            "Por la ternura con la que me amas y me cuidas; admiro el corazón tan bonito que tienes.",
+            "Porque tu sonrisa, amor, ilumina mis días más que cualquier estrella.",
+            "Porque, pase lo que pase, nuestro hilo rojo siempre me lleva de vuelta a ti.",
+            "Por cada abrazo tuyo, en el que el tiempo se detiene como en Your Name.",
+            "Porque eres mi mejor amiga, mi novia hermosa y mi universo entero."
+        ];
+        let reasonIdx = -1;
+
+        function pullReasonFromJar() {
+            playStarChime();
+            reasonIdx = (reasonIdx + 1) % loveReasons.length;
+
+            if (!prefersReducedMotion) {
+                gsap.killTweensOf('#reasons-jar-svg');
+                gsap.fromTo('#reasons-jar-svg',
+                    { rotation: -4 },
+                    { rotation: 4, duration: 0.045, repeat: 3, yoyo: true, ease: 'sine.inOut', onComplete: () => gsap.set('#reasons-jar-svg', { clearProps: 'transform' }) }
+                );
+            }
+
+            const noteBox = document.getElementById('reason-note-box');
+            if (!prefersReducedMotion) {
+                gsap.killTweensOf(noteBox);
+                gsap.fromTo(noteBox,
+                    { scale: 0.98 },
+                    { scale: 1, duration: 0.2, ease: 'power2.out', clearProps: 'transform' }
+                );
+            }
+
+            document.getElementById('reason-counter').textContent = `Estrella #${reasonIdx + 1} • Para Amor`;
+            document.getElementById('reason-text').textContent = `"${loveReasons[reasonIdx]}"`;
+
+            const rect = document.getElementById('reasons-jar-svg').getBoundingClientRect();
+            spawnStarBurst({ clientX: rect.left + rect.width / 2, clientY: rect.top + 40 });
+        }
+
+        /* =====================================================================
+           10. PARTÍCULAS DE POLVO DE ESTRELLAS Y HUELLITAS
+           ===================================================================== */
+        function spawnStarBurst(e) {
+            const layer = document.getElementById('particles-layer');
+            const symbols = ['✨', '☄️', '🐾', '❤️', '💫'];
+            const originX = e.clientX || window.innerWidth / 2;
+            const originY = e.clientY || window.innerHeight / 2;
+
+            for (let i = 0; i < 9; i++) {
+                const el = document.createElement('span');
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                el.className = 'fixed text-xl select-none pointer-events-none';
+                el.style.left = originX + 'px';
+                el.style.top = originY + 'px';
+                layer.appendChild(el);
+
+                const angle = (Math.PI * 2 * i) / 9;
+                const dist = 55 + Math.random() * 65;
+
+                gsap.to(el, {
+                    x: Math.cos(angle) * dist,
+                    y: Math.sin(angle) * dist - 40,
+                    opacity: 0,
+                    scale: 0.6 + Math.random() * 0.8,
+                    duration: 0.95 + Math.random() * 0.4,
+                    ease: 'power2.out',
+                    onComplete: () => el.remove()
+                });
+            }
+        }
+    </script>
+</body>
+</html>
